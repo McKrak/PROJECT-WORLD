@@ -71,13 +71,34 @@ local VERSION_OF = {
 	["ddr supernova"] = "SN", ["ddr supernova2"] = "SN",
 	["ddr max"] = "MAX", ["ddr max2"] = "MAX", ["ddr extreme"] = "MAX",
 	["ddr 1st"] = "1ST", ["ddr 2ndmix"] = "1ST", ["ddr 3rdmix"] = "1ST", ["ddr 4thmix"] = "1ST", ["ddr 5thmix"] = "1ST",
-	["ddr 2ndmix club ver.1"] = "CLUB", ["ddr 2ndmix club ver.2"] = "CLUB",
+
+    ["ddr 2ndmix club ver.1"] = "CLUB", ["ddr 2ndmix club ver.2"] = "CLUB",
 	["ddr solo 2000"] = "SOLO", ["ddr solo bassmix"] = "SOLO",
 	["ddr extreme 2"] = "EX2", ["ddr strike"] = "EX2",
 	["ddr hp"] = "HP", ["ddr hp 2"] = "HP", ["ddr hp 3"] = "HP", 
 	["ddr i"] = "DDR", ["ddr ii"] = "DDR",
 	["ddr ultramix"] = "UM", ["ddr ultramix 2"] = "UM", ["ddr ultramix 3"] = "UM", ["ddr ultramix 4"] = "UM",
 	["ddr universe"] = "UV", ["ddr universe 2"] = "UV", ["ddr universe 3"] = "UV",
+
+    ["ben speirs' speirmix"] = "SPMIX",
+	["ben speirs' speirmix 2"] = "SPMIX",
+    ["ben speirs' speirmix 3"] = "SPMIX",    
+    ["ben speirs' speirmix galaxy"] = "SPMIX",
+
+    ["skittles selection 5"] = "SK",
+    ["skittles selection 6"] = "SK",
+    ["skittles selection 7"] = "SK",
+
+    ["bad stepmaniacs vol.3"] = "BSP",
+    ["bad stepmaniacs"] = "BSP",
+
+    ["ddr hottest party"] = "HOT",
+    ["ddr hottest party 2"] = "HOT",
+    ["ddr hottest party 3"] = "HOT",
+    
+    ["In the groove"] = "ITG",
+    ["In the groove 2"] = "ITG",
+    ["In the groove 3"] = "ITG",
 }
 
 -- version id -> flare skill group

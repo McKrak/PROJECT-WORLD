@@ -26,7 +26,7 @@ return Def.ActorFrame {
 		end
 	end,
 	Def.Sprite { 
-		Texture=style,
+		Texture=GetCharaAsset(pn, style),
 		InitCommand=function(s) s:zoom(0.667) end,
 	};
 };
