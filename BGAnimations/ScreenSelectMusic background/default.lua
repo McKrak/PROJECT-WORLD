@@ -10,11 +10,17 @@ local rz = 0.8
 local PANEL_ALPHA = 0.8
 local PANEL_WIDTH = 0.325    -- fraction of the screen width (the three columns of cards are 0.311 wide)
 
+-- SetUserPref("CharaP1", "Bee")
+
+-- local p1char = GetUserPref("Chara_" .. PROFILEMAN:GetPlayerName(0))
+-- local p2char = GetUserPref("CharaP1")
 
 return Def.ActorFrame{
 	LoadActor(THEME:GetPathB("ScreenWithMenuElements","background")); 
+
 	Def.Sprite{
-		Texture="P1",
+        Texture=GetCharaAsset(0, CHARA_SELECT),
+        
 		InitCommand=function(s) s:xy(_screen.cx-pos,_screen.cy):zoom(zo):queuecommand("Anim") end,
 		AnimCommand=function(s) 
 			s:linear(lap):rotationz(-rz):zoomx(zx):zoomy(za):addy(-2)
@@ -24,9 +30,11 @@ return Def.ActorFrame{
 			s:queuecommand("Anim") 
 		end,
 	};
+
 	Def.Sprite{
-		Texture="P2",
-		InitCommand=function(s) s:xy(_screen.cx+pos,_screen.cy):zoom(zo):sleep(0.4):queuecommand("Anim") end,
+		Texture=GetCharaAsset(1, CHARA_SELECT),
+
+		InitCommand=function(s) s:xy(_screen.cx+pos,_screen.cy):rotationy(180):zoom(zo):sleep(0.4):queuecommand("Anim") end,
 		AnimCommand=function(s) 
 			s:linear(lap):rotationz(rz):zoomx(zx):zoomy(za):addy(-2)
 			s:linear(lap):rotationz(0):zoom(zo):addy(2)

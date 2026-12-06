@@ -20,13 +20,15 @@ return Def.ActorFrame{
 		InitCommand=function(s) s:FullScreen():diffuse(color("#ebebeb")) end 
 	},
 	Def.Sprite{
-		Texture="P1",
+        Texture=GetCharaAsset(0, CHARA_RESULT),
+
 		InitCommand=function(s) s:zoom(0.667):xy(_screen.cx-214,_screen.cy) end,
 		OnCommand=function(s) s:addx(-300):decelerate(0.7):addx(300) end,
 	};
 	Def.Sprite{
-		Texture="P2",
-		InitCommand=function(s) s:zoom(0.667):xy(_screen.cx+213.5,_screen.cy) end,
+		Texture=GetCharaAsset(1, CHARA_RESULT),
+
+		InitCommand=function(s) s:zoom(0.667):xy(_screen.cx+213.5,_screen.cy):rotationy(180) end,
 		OnCommand=function(s) s:addx(300):decelerate(0.7):addx(-300) end,
 	};	
 	LoadActor("trng_t")..{ 

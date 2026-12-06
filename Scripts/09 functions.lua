@@ -2480,34 +2480,30 @@ CHARA_RESULT = "result"
 CHARA_SELECT = "select"
 CHARA_DEFAULT = "default"
 
+function GetCharaAsset(player, asset)
+    -- get player name from id
+    local playerName = PROFILEMAN:GetPlayerName(player)
 
-function GetCharaAsset(player, image)
-    function GetCharaAssetDir(name)
-        return string.format("Character/%s/", name)
+    -- get character name from player's config file
+    local charaName = GetUserPref("Chara_" .. playerName)
+
+    if playerName == "" then
+        -- create default
+        -- WritePrefToFile(playerChar, CHARA_DEFAULT)
+        charaName = CHARA_DEFAULT
     end
-
-    -- get name of player from id
-    playerName = PROFILEMAN:GetPlayerName(player)
-
-    -- get name of config file
-    playerChar = "Chara_" .. playerName
-
-
-    -- if playerName == "" then
-    --     -- create default
-    --     -- WritePrefToFile(playerChar, CHARA_DEFAULT)
-    --     -- return GetCharaAsset(player, image)
-    -- end
 
     -- get directory of character to pull assets from
     -- chrImagesDir = GetCharaAssetDir(GetUserPref(playerChar))
-    chrImagesDir = string.format("Character/%s/", GetUserPref(playerChar))
+
+    -- charaImagesDir = string.format("Character/%s/", GetUserPref(charaName))
+    -- local charaImagesDir = 
 
     -- case for fields
-    if image == "Single" or image == "Double" then
-        image = string.lower(image)
-    end
+    -- if image == "Single" or image == "Double" then
+    --     image = string.lower(image)
+    -- end
 
     -- What to send back
-    return THEME:GetPathG("", chrImagesDir .. image .. ".png")
+    return THEME:GetPathG("", "Character/" .. charaName .. "/" .. asset .. ".png")
 end
