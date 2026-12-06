@@ -122,10 +122,11 @@ end;
 
 local function Paseli()
 	local function PaseliText(pn)
-		if GAMESTATE:IsPlayerEnabled(pn) and PROFILEMAN:IsPersistentProfile(pn) then
-			return "PASELI:******"
-		end
-		return "EXTRA PASEL: 0"
+		-- if GAMESTATE:IsPlayerEnabled(pn) and PROFILEMAN:IsPersistentProfile(pn) then
+		-- 	return "PASELI:******"
+		-- end
+		-- return "EXTRA PASEL: 0"
+        return PROFILEMAN:GetPlayerName(pn)
 	end
 
 	local function PaseliActor(pn, x)
