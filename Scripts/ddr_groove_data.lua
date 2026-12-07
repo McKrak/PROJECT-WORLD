@@ -1,5 +1,5 @@
 DDR_groove_radar_values = {
-	["01 - DDR 1st"] = {
+	["DDR 1st"] = {
 		["Butterfly"] = {
 			["single-beginner"] = { 19, 15, 0, 0, 0 },
 			["single-basic"] = { 34, 21, 21, 0, 0 },
@@ -223,7 +223,7 @@ DDR_groove_radar_values = {
 			["solo-expert"] = { 52, 53, 33, 0, 11 },
 		},
 	},
-	["02 - DDR 2ndMIX"] = {
+	["DDR 2ndMIX"] = {
 		["AM-3P"] = {
 			["single-beginner"] = { 18, 16, 3, 0, 0 },
 			["single-basic"] = { 39, 32, 32, 0, 5 },
@@ -691,7 +691,7 @@ DDR_groove_radar_values = {
 			["solo-expert"] = { 40, 30, 20, 0, 10 },
 		},
 	},
-	["02 - DDR 2ndMIX CLUB VER.1"] = {
+	["DDR 2ndMIX CLUB VER.1"] = {
 		["20,november"] = {
 			["single-beginner"] = { 17, 16, 12, 0, 0 },
 			["single-basic"] = { 35, 21, 20, 0, 0 },
@@ -807,7 +807,7 @@ DDR_groove_radar_values = {
 			["double-difficult"] = { 33, 32, 21, 0, 9 },
 		},
 	},
-	["02 - DDR 2ndMIX CLUB VER.2"] = {
+	["DDR 2ndMIX CLUB VER.2"] = {
 		["20,november (CLUB 2P VER.)"] = {
 			["single-basic"] = { 34, 21, 10, 0, 0 },
 			["single-difficult"] = { 37, 27, 15, 0, 2 },
@@ -1095,7 +1095,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 53, 48, 22, 0, 18 },
 		},
 	},
-	["03 - DDR 3rdMIX"] = {
+	["DDR 3rdMIX"] = {
 		["20,NOVEMBER (D.D.R. version)"] = {
 			["single-beginner"] = { 21, 16, 14, 0, 0 },
 			["single-basic"] = { 30, 27, 1, 0, 0 },
@@ -1785,7 +1785,7 @@ DDR_groove_radar_values = {
 			["solo-expert"] = { 36, 43, 63, 0, 3 },
 		},
 	},
-	["04 - DDR 4thMIX"] = {
+	["DDR 4thMIX"] = {
 		[".59"] = {
 			["single-beginner"] = { 17, 22, 1, 0, 0 },
 			["single-basic"] = { 30, 33, 4, 0, 0 },
@@ -2705,7 +2705,7 @@ DDR_groove_radar_values = {
 			["solo-expert"] = { 73, 46, 30, 0, 36 },
 		},
 	},
-	["04 - DDR Solo 2000"] = {
+	["DDR Solo 2000"] = {
 		["DREAM A DREAM (MIAMI BOOTY MIX)"] = {
 			["single-beginner"] = { 20, 12, 2, 0, 0 },
 			["single-basic"] = { 26, 25, 2, 0, 0 },
@@ -2888,7 +2888,7 @@ DDR_groove_radar_values = {
 			["dance-threepanel-expert"] = { 54, 39, 0, 0, 29 },
 		},
 	},
-	["04 - DDR Solo BASSMIX"] = {
+	["DDR Solo BASSMIX"] = {
 		["CLUB TROPICANA"] = {
 			["single-basic"] = { 25, 21, 0, 0, 0 },
 			["single-difficult"] = { 41, 27, 31, 0, 3 },
@@ -3107,7 +3107,7 @@ DDR_groove_radar_values = {
 			["dance-threepanel-expert"] = { 57, 50, 6, 0, 16 },
 		},
 	},
-	["05 - DDR 5thMIX"] = {
+	["DDR 5thMIX"] = {
 		["17SAI"] = {
 			["single-basic"] = { 25, 17, 0, 0, 0 },
 			["single-difficult"] = { 48, 35, 14, 0, 4 },
@@ -3465,7 +3465,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 75, 56, 8, 0, 44 },
 		},
 	},
-	["06 - DDR MAX"] = {
+	["DDR MAX"] = {
 		["BYE BYE BABY BALLOON"] = {
 			["single-beginner"] = { 11, 12, 0, 76, 0 },
 			["single-basic"] = { 13, 12, 0, 68, 0 },
@@ -3905,7 +3905,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 72, 78, 11, 78, 39 },
 		},
 	},
-	["07 - DDR MAX2"] = {
+	["DDR MAX2"] = {
 		["A Little Bit Of Ecstasy"] = {
 			["single-beginner"] = { 18, 20, 1, 0, 0 },
 			["single-basic"] = { 27, 20, 9, 54, 0 },
@@ -4394,7 +4394,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 41, 40, 20, 92, 7 },
 		},
 	},
-	["08 - DDR EXTREME"] = {
+	["DDR EXTREME"] = {
 		["1998"] = {
 			["single-beginner"] = { 24, 25, 15, 0, 0 },
 			["single-basic"] = { 36, 25, 3, 3, 0 },
@@ -5070,7 +5070,7 @@ DDR_groove_radar_values = {
 			["double-challenge"] = { 124, 92, 15, 34, 109 },
 		},
 	},
-	["09 - DDR SuperNOVA"] = {
+	["DDR SuperNOVA"] = {
 		["A LOVE LIKE THIS"] = {
 			["single-beginner"] = { 19, 15, 14, 0, 0 },
 			["single-basic"] = { 28, 21, 35, 0, 0 },
@@ -6313,7 +6313,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 44, 31, 86, 0, 21 },
 		},
 	},
-	["10 - DDR SuperNOVA2"] = {
+	["DDR SuperNOVA2"] = {
 		["A thing called LOVE"] = {
 			["single-beginner"] = { 17, 20, 6, 0, 0 },
 			["single-basic"] = { 34, 26, 4, 12, 0 },
@@ -7109,7 +7109,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 52, 45, 53, 21, 23 },
 		},
 	},
-	["11 - DDR X"] = {
+	["DDR X"] = {
 		["30 Lives (Up-Up-Down-Dance Mix)"] = {
 			["single-beginner"] = { 13, 12, 5, 0, 0 },
 			["single-basic"] = { 20, 24, 12, 18, 0 },
@@ -7900,7 +7900,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 64, 57, 23, 19, 21 },
 		},
 	},
-	["12 - DDR X2"] = {
+	["DDR X2"] = {
 		["888"] = {
 			["single-beginner"] = { 17, 19, 3, 14, 0 },
 			["single-basic"] = { 43, 40, 11, 21, 0 },
@@ -8769,7 +8769,7 @@ DDR_groove_radar_values = {
 			["double-challenge"] = { 150, 125, 53, 52, 111 },
 		},
 	},
-	["13 - DDR X3 VS 2ndMIX"] = {
+	["DDR X3 VS 2ndMIX"] = {
 		["Alstroemeria (walk with you remix)"] = {
 			["single-beginner"] = { 20, 18, 3, 36, 0 },
 			["single-basic"] = { 35, 24, 7, 59, 0 },
@@ -9604,7 +9604,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 65, 72, 10, 35, 26 },
 		},
 	},
-	["14 - DDR 2013"] = {
+	["DDR 2013"] = {
 		["ACROSS WORLD"] = {
 			["single-beginner"] = { 15, 15, 6, 0, 0 },
 			["single-basic"] = { 21, 23, 3, 55, 0 },
@@ -10361,7 +10361,7 @@ DDR_groove_radar_values = {
 			["double-challenge"] = { 101, 103, 20, 16, 101 },
 		},
 	},
-	["15 - DDR 2014"] = {
+	["DDR 2014"] = {
 		["8000000"] = {
 			["single-beginner"] = { 19, 23, 0, 0, 0 },
 			["single-basic"] = { 36, 30, 17, 7, 0 },
@@ -11649,7 +11649,7 @@ DDR_groove_radar_values = {
 			["double-challenge"] = { 80, 80, 22, 91, 68 },
 		},
 	},
-	["16 - DDR A"] = {
+	["DDR A"] = {
 		["39"] = {
 			["single-beginner"] = { 21, 21, 6, 17, 0 },
 			["single-basic"] = { 31, 29, 17, 67, 0 },
@@ -13085,7 +13085,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 93, 82, 43, 41, 91 },
 		},
 	},
-	["17 - DDR A20"] = {
+	["DDR A20"] = {
 		["50th Memorial Songs -Beginning Story-"] = {
 			["single-beginner"] = { 18, 22, 0, 0, 0 },
 			["single-basic"] = { 36, 22, 19, 29, 0 },
@@ -14056,7 +14056,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 69, 75, 38, 28, 30 },
 		},
 	},
-	["18 - DDR A20 PLUS"] = {
+	["DDR A20 PLUS"] = {
 		["1998 (Sparky 2006)"] = {
 			["single-beginner"] = { 15, 12, 4, 14, 0 },
 			["single-basic"] = { 39, 31, 25, 11, 0 },
@@ -15243,7 +15243,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 63, 54, 20, 22, 26 },
 		},
 	},
-	["19 - DDR GRAND PRIX"] = {
+	["DDR GRAND PRIX"] = {
 		["10nen sakura"] = {
 			["single-beginner"] = { 15, 14, 3, 28, 0 },
 			["single-basic"] = { 30, 28, 17, 26, 0 },
@@ -15711,7 +15711,7 @@ DDR_groove_radar_values = {
 			["double-expert"] = { 67, 48, 10, 7, 45 },
 		},
 	},
-	["20 - DDR A3"] = {
+	["DDR A3"] = {
 		["3y3s"] = {
 			["single-beginner"] = { 16, 15, 1, 6, 0 },
 			["single-basic"] = { 54, 47, 17, 32, 6 },
@@ -17650,7 +17650,7 @@ DDR_groove_radar_values = {
 			["double-challenge"] = { 136, 112, 36, 79, 113 },
 		},
 	},
-	["21 - DDR WORLD"] = {
+	["DDR WORLD"] = {
 		["1116"] = {
 			["single-beginner"] = { 21, 23, 11, 19, 0 },
 			["single-basic"] = { 44, 47, 38, 29, 3 },

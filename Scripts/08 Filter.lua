@@ -52,11 +52,15 @@ local VERSIONS = {
 	{ id = "1ST", label = "1st - 5thMIX" },
 	{ id = "CLUB", label = "CLUB VERSION" },
 	{ id = "SOLO", label = "BASSMIX - 2000" },
+	{ id = "EURO", label = "EUROMIX" },
 	{ id = "EX2", label = "EXTREME2" },
 	{ id = "HP", label = "HOTTEST PARTY" },
 	{ id = "DDR", label = "DanceDanceRevolution" },
 	{ id = "UM", label = "ULTRAMIX" },
 	{ id = "UV", label = "UNIVERSE" },
+	{ id = "SPMIX", label = "SPEIRMIX" },
+	{ id = "SK", label = "SKITTLES" },
+	{ id = "BSP", label = "BAD STEPMANIACS" },
 	{ id = "OTHER", label = "OTHER" },
 	{ id = "ITG", label = "ITG PACKS" },   -- only listed when a pack has an itg.ini file
 }
@@ -78,7 +82,11 @@ local VERSION_OF = {
 	["ddr hp"] = "HP", ["ddr hp 2"] = "HP", ["ddr hp 3"] = "HP", 
 	["ddr i"] = "DDR", ["ddr ii"] = "DDR",
 	["ddr ultramix"] = "UM", ["ddr ultramix 2"] = "UM", ["ddr ultramix 3"] = "UM", ["ddr ultramix 4"] = "UM",
-	["ddr universe"] = "UV", ["ddr universe 2"] = "UV", ["ddr universe 3"] = "UV",
+	["ddr universe"] = "UV", ["ddr universe2"] = "UV", ["ddr universe3"] = "UV", ["ddr universe4"] = "UV",
+
+    ["dancing stage euromix"] = "EURO",
+	["dancing stage euromix2"] = "EURO",
+	["dancing stage max"] = "EURO",
 
     ["ben speirs' speirmix"] = "SPMIX",
 	["ben speirs' speirmix 2"] = "SPMIX",
@@ -92,9 +100,9 @@ local VERSION_OF = {
     ["bad stepmaniacs vol.3"] = "BSP",
     ["bad stepmaniacs"] = "BSP",
 
-    ["ddr hottest party"] = "HOT",
-    ["ddr hottest party 2"] = "HOT",
-    ["ddr hottest party 3"] = "HOT",
+    ["ddr hottest party"] = "HP",
+    ["ddr hottest party 2"] = "HP",
+    ["ddr hottest party 3"] = "HP",
     
     ["In the groove"] = "ITG",
     ["In the groove 2"] = "ITG",

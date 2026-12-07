@@ -114,7 +114,7 @@ for _,pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 		OffCommand=function(s) s:linear(0.15):diffusealpha(0) end,
 		Name="Player",
 		Def.Sprite{
-			Texture="Appeal",
+			Texture=GetCharaAsset(pn, CHARA_APPEAL),
 			InitCommand=function(s) s:zoom(0.667):y(_screen.t+47.5)
 				s:x(_screen.cx-192)
 			end,

@@ -23,7 +23,7 @@
 
 
 local overrides = {
-	["01 - DDR 1st"] = {
+	["DDR 1st"] = {
 		["Butterfly"] = {
 			max = 135,
 			hideChange = true,
@@ -61,7 +61,7 @@ local overrides = {
 			max = 111,
 		},
 	},
-	["02 - DDR 2ndMIX"] = {
+	["DDR 2ndMIX"] = {
 		["AM-3P"] = {
 			max = 130,
 			hideChange = true,
@@ -143,7 +143,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["02 - DDR 2ndMIX CLUB VER.1"] = {
+	["DDR 2ndMIX CLUB VER.1"] = {
 		["R3"] = {
 			max = 157,
 			hideChange = true,
@@ -153,7 +153,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["02 - DDR 2ndMIX CLUB VER.2"] = {
+	["DDR 2ndMIX CLUB VER.2"] = {
 		["g.m.d"] = {
 			max = 100,
 			hideChange = true,
@@ -163,7 +163,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["03 - DDR 3rdMIX"] = {
+	["DDR 3rdMIX"] = {
 		["AFTER THE GAME OF LOVE"] = {
 			max = 105,
 			hideChange = true,
@@ -241,7 +241,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["04 - DDR 4thMIX"] = {
+	["DDR 4thMIX"] = {
 		["B4U"] = {
 			max = 155,
 			hideChange = true,
@@ -311,19 +311,19 @@ local overrides = {
 			max = 180,
 		},
 	},
-	["04 - DDR Solo 2000"] = {
+	["DDR Solo 2000"] = {
 		["HIGH ENERGY (John '00' Fleming Remix)"] = {
 			max = 140,
 			hideChange = true,
 		},
 	},
-	["04 - DDR Solo BASSMIX"] = {
+	["DDR Solo BASSMIX"] = {
 		["THAT'S THE WAY '98"] = {
 			max = 126,
 			hideChange = true,
 		},
 	},
-	["05 - DDR 5thMIX"] = {
+	["DDR 5thMIX"] = {
 		["Abyss"] = {
 			max = 142,
 			hideChange = true,
@@ -446,7 +446,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["06 - DDR MAX"] = {
+	["DDR MAX"] = {
 		["BYE BYE BABY BALLOON"] = {
 			max = 145,
 			hideChange = true,
@@ -560,7 +560,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["07 - DDR MAX2"] = {
+	["DDR MAX2"] = {
 		["AM-3P (AM EAST mix)"] = {
 			max = 140,
 			hideChange = true,
@@ -727,7 +727,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["08 - DDR EXTREME"] = {
+	["DDR EXTREME"] = {
 		["air"] = {
 			max = 130,
 			hideChange = true,
@@ -846,7 +846,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["09 - DDR SuperNOVA"] = {
+	["DDR SuperNOVA"] = {
 		["A LOVE LIKE THIS"] = {
 			max = 127,
 			hideChange = true,
@@ -1109,7 +1109,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["10 - DDR SuperNOVA2"] = {
+	["DDR SuperNOVA2"] = {
 		["AM-3P (CHAOS Special)"] = {
 			max = 130,
 			hideChange = true,
@@ -1279,7 +1279,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["11 - DDR X"] = {
+	["DDR X"] = {
 		["AFRONOVA(X-Special)"] = {
 			max = 200,
 			hideChange = true,
@@ -1478,7 +1478,7 @@ local overrides = {
 			max = 148,
 		},
 	},
-	["12 - DDR X2"] = {
+	["DDR X2"] = {
 		["A Brighter Day"] = {
 			max = 155,
 			hideChange = true,
@@ -1627,7 +1627,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["13 - DDR X3 VS 2ndMIX"] = {
+	["DDR X3 VS 2ndMIX"] = {
 		["Amalgamation"] = {
 			max = 166,
 			hideChange = true,
@@ -1725,7 +1725,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["14 - DDR 2013"] = {
+	["DDR 2013"] = {
 		["Confession"] = {
 			max = 150,
 			hideChange = true,
@@ -1759,7 +1759,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["15 - DDR 2014"] = {
+	["DDR 2014"] = {
 		["EGOISM 440"] = {
 			min = 55,
 			max = 440,
@@ -1781,7 +1781,7 @@ local overrides = {
 			max = 200,
 		},
 	},
-	["16 - DDR A"] = {
+	["DDR A"] = {
 		["ACE FOR ACES"] = {
 			charts = {
 				Difficulty_Medium = {
@@ -1935,7 +1935,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["17 - DDR A20"] = {
+	["DDR A20"] = {
 		["Firestorm"] = {
 			max = 177,
 			hideChange = true,
@@ -1961,7 +1961,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["18 - DDR A20 PLUS"] = {
+	["DDR A20 PLUS"] = {
 		["ANTI ANTHEM"] = {
 			min = 128,
 			max = 175,
@@ -1998,7 +1998,7 @@ local overrides = {
 			max = 196,
 		},
 	},
-	["19 - DDR GRAND PRIX"] = {
+	["DDR GRAND PRIX"] = {
 		["BRIGHT STREAM"] = {
 			max = 158,
 			hideChange = true,
@@ -2064,7 +2064,7 @@ local overrides = {
 			hideChange = true,
 		},
 	},
-	["20 - DDR A3"] = {
+	["DDR A3"] = {
 		["Acid,Tribal & Dance (DDR EDITION)"] = {
 			min = 71,
 			max = 286,
@@ -2145,7 +2145,7 @@ local overrides = {
 			max = 185,
 		},
 	},
-	["21 - DDR WORLD"] = {
+	["DDR WORLD"] = {
 		["Astra Blaze"] = {
 			max = 168,
 			hideChange = true,
@@ -2477,6 +2477,7 @@ end
 
 -- Character Stuff
 CHARA_RESULT = "result"
+CHARA_APPEAL = "appeal"
 CHARA_SELECT = "select"
 CHARA_DEFAULT = "default"
 CHARA_PREFIX = "CustomCharapPref_"
@@ -2485,12 +2486,16 @@ local function GetCharaAssetDir(name, asset)
     return string.format("Character/%s/%s.png", name, asset)
 end
 
+function GetCharaPick(name)
+    return GetUserPref(CHARA_PREFIX .. name)
+end
+
 function GetCharaAsset(player, asset)
     -- get player name from id (0 or 1)
     local playerName = PROFILEMAN:GetPlayerName(player)
 
     -- get character name from player's config file
-    local charaName = GetUserPref(CHARA_PREFIX .. playerName)
+    local charaName = GetCharaPick(playerName)
 
     -- Singleplayer, couldn't get P1 or P2's name
     if playerName == "" then

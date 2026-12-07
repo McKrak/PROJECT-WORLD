@@ -327,6 +327,28 @@ R.Placement = ChoiceRow{
 	explain = "Rearranges where the arrows appear. SHUFFLE gives a random layout.",
 }
 
+-- array to get text from
+-- TODO: Populate automatically
+local characters = { "Bee", "Foghorn", "Krak", "Moon", "Pikaboi", "Prince", "Tina"}
+R.Character = ChoiceRow{
+	title = "CHARACTER",
+    -- text to display in options
+	choices = { "BEE", "FOGHORN", "KRAK", "MOON", "PIKABOI", "PRINCE", "GUILLOTINA" },
+	get = function(pn)
+        local playerChoice = GetCharaPick(PROFILEMAN:GetPlayerName(pn))
+        for i, character in ipairs(characters) do
+            if character == playerChoice then
+                return i
+            end
+        end
+		return 1
+	end,
+	set = function(pn, idx)
+        WritePrefToFile((CHARA_PREFIX .. PROFILEMAN:GetPlayerName(pn)), characters[idx])
+	end,
+	explain = "Character to have on Background",
+}
+
 -- --------------------------------------------------------------- ARROWS ----
 R.Visibility = ChoiceRow{
 	title = "ARROW VISIBILITY",
@@ -901,7 +923,7 @@ R.JumpCut.titleImage    = "Assist/jump_cut_title"
 -- TABS: order and rows of each one
 -- ============================================================================
 POMenu.Tabs = {
-	{ id = "basic",  title = "Basic",  rows = { "SpeedType", "SpeedValue", "SpeedInfo", "Gauge", "Placement" } },
+	{ id = "basic",  title = "Basic",  rows = { "SpeedType", "SpeedValue", "SpeedInfo", "Gauge", "Placement", "Character" } },
 	{ id = "arrows", title = "Arrows", rows = { "Visibility", "DisplayTime", "Coloring", "Design", "ScrollDir", "ScrollAction" } },
 	{ id = "lane",   title = "Lane",   rows = { "LanePreview", "LaneCover", "LaneVisibility", "Guideline", "StepZone" } },
 	{ id = "judge",  title = "Judge",  rows = { "FastSlow", "DisplayTiming", "JudgmentTiming", "ComboPriority", "JudgmentPriority", "JudgmentPosition" } },
