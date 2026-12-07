@@ -2479,6 +2479,7 @@ end
 CHARA_RESULT = "result"
 CHARA_SELECT = "select"
 CHARA_DEFAULT = "default"
+CHARA_PREFIX = "CustomCharapPref_"
 
 local function GetCharaAssetDir(name, asset)
     return string.format("Character/%s/%s.png", name, asset)
@@ -2489,17 +2490,24 @@ function GetCharaAsset(player, asset)
     local playerName = PROFILEMAN:GetPlayerName(player)
 
     -- get character name from player's config file
-    local charaName = GetUserPref("Chara_" .. playerName)
+    -- CustomCharapPref1_
+    local charaName = GetUserPref(CHARA_PREFIX .. playerName)
 
     if playerName == "" then
         -- create default
         -- WritePrefToFile(playerChar, CHARA_DEFAULT)
         charaName = CHARA_DEFAULT
     end
+
+    local path = string.format("/%sGraphics/%s", THEME:GetCurrentThemeDirectory(), GetCharaAssetDir(charaName, asset))
+    local existenceCheck = FILEMAN:DoesFileExist(path)
+
+    -- WritePrefToFile("!DEBUG1", path)
+    -- WritePrefToFile("!DEBUG2", existenceCheck)
     
     -- What to send back
     -- !! Fix check if file exists so not all images are needed
-    if FILEMAN:GetFileSizeBytes("/" .. THEME:GetPathG("", GetCharaAssetDir(charaName, asset))) then
+    if existenceCheck == true then
         return THEME:GetPathG("", GetCharaAssetDir(charaName, asset))
     else
         return THEME:GetPathG("", GetCharaAssetDir(CHARA_DEFAULT, asset ))
