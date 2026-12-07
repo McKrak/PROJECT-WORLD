@@ -2486,27 +2486,37 @@ local function GetCharaAssetDir(name, asset)
 end
 
 function GetCharaAsset(player, asset)
-    -- get player name from id
+    -- get player name from id (0 or 1)
     local playerName = PROFILEMAN:GetPlayerName(player)
 
     -- get character name from player's config file
-    -- CustomCharapPref1_
     local charaName = GetUserPref(CHARA_PREFIX .. playerName)
 
+    -- Singleplayer, couldn't get P1 or P2's name
     if playerName == "" then
-        -- create default
-        -- WritePrefToFile(playerChar, CHARA_DEFAULT)
-        charaName = CHARA_DEFAULT
+        -- case to pick from existing player's "backup" dancer
+        playerName = PROFILEMAN:GetPlayerName((player+1)%2)
+        charaName = GetUserPref(CHARA_PREFIX .. playerName .. "2")
+        
+        if charaName == nil then
+            -- Load default character
+            charaName = CHARA_DEFAULT
+        end
     end
 
+    
+    -- directory to image
     local path = string.format("/%sGraphics/%s", THEME:GetCurrentThemeDirectory(), GetCharaAssetDir(charaName, asset))
+    -- keep track of the image exists or not
     local existenceCheck = FILEMAN:DoesFileExist(path)
 
+    -- WritePrefToFile("!DEBUG1", "GOT THROUGH THIS PART 3")
+
+    -- debug slop
     -- WritePrefToFile("!DEBUG1", path)
     -- WritePrefToFile("!DEBUG2", existenceCheck)
     
-    -- What to send back
-    -- !! Fix check if file exists so not all images are needed
+    -- Send default asset if requested isn't found
     if existenceCheck == true then
         return THEME:GetPathG("", GetCharaAssetDir(charaName, asset))
     else
