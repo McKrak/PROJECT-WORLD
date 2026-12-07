@@ -329,11 +329,14 @@ R.Placement = ChoiceRow{
 
 -- array to get text from
 -- TODO: Populate automatically
-local characters = { "Bee", "Foghorn", "Krak", "Moon", "Pikaboi", "Prince", "Tina"}
+local characters = { "Bee", "Foghorn", "Krak", "Moon", "Pikaboi", "Prince", "Guillotina"}
+
 R.Character = ChoiceRow{
 	title = "CHARACTER",
     -- text to display in options
-	choices = { "BEE", "FOGHORN", "KRAK", "MOON", "PIKABOI", "PRINCE", "GUILLOTINA" },
+	choices = { "BEE", "FOGHORN", "KRAK", "MOON", "PIKABOI", "PRINCE", "GUILLOTINA"},
+
+
 	get = function(pn)
         local playerChoice = GetCharaPick(PROFILEMAN:GetPlayerName(pn))
         for i, character in ipairs(characters) do

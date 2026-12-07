@@ -28,7 +28,16 @@ if not (ThemePrefs.Get("VideoSize") == "Off" or ThemePrefs.Get("VideoSize") == "
 	cond = not GetVideoChanges()
 end
 
+local song = GAMESTATE:GetCurrentSong()
+
 return Def.ActorFrame {
+    
+    -- load background image so it doesn't hang on black screen for MAX-EXTREME stuff
+    Def.Sprite{
+        Texture = GAMESTATE:GetCurrentSong():GetBackgroundPath(),
+        InitCommand=function(s) s:scale_or_crop_background() end,
+    };
+
 	LoadActor(THEME:GetPathB("ScreenWithMenuElements","background"))..{
 		Condition=cond
 	};
