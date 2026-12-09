@@ -8,6 +8,7 @@ local SLOT = { [PLAYER_1] = "ProfileSlot_Player1", [PLAYER_2] = "ProfileSlot_Pla
 local cache = {}                                       -- [carpeta] = tabla ini
 local guest = { [PLAYER_1] = {}, [PLAYER_2] = {} }     -- sin perfil: solo vale en esta sesión
 
+-- Returns the profile directory for the provided ProfileSlot, formatted like /Save/LocalProfiles/00000001/.
 local function Dir(pn)
 	if not pn or not SLOT[pn] then return nil end
 	if not PROFILEMAN:IsPersistentProfile(pn) then return nil end
@@ -127,3 +128,6 @@ function SetRealSpeed(pn, v)
 	_G.RealSpeed[pn] = v
 	POProfile.Set(pn, "RealSpeed", tostring(v))
 end
+
+
+

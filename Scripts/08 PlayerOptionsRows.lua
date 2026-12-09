@@ -336,18 +336,25 @@ R.Character = ChoiceRow{
     -- text to display in options
 	choices = { "BEE", "FOGHORN", "KRAK", "MOON", "PIKABOI", "PRINCE", "GUILLOTINA"},
 
-
 	get = function(pn)
-        local playerChoice = GetCharaPick(PROFILEMAN:GetPlayerName(pn))
+        -- get name of player's selection
+        -- local playerChoice = GetCharaPick(PROFILEMAN:GetPlayerName(pn))
+        local playerChoice = POProfile.Get(pn, "Character1")
+                
+        -- loop through list and find which index matches
         for i, character in ipairs(characters) do
             if character == playerChoice then
+                -- return index
                 return i
             end
         end
 		return 1
 	end,
+
+    -- save selection
 	set = function(pn, idx)
         WritePrefToFile((CHARA_PREFIX .. PROFILEMAN:GetPlayerName(pn)), characters[idx])
+        POProfile.Set(pn, "Character1", characters[idx])
 	end,
 	explain = "Character to have on Background",
 }

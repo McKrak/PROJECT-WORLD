@@ -2492,17 +2492,31 @@ function GetCharaPick(name)
     return GetUserPref(CHARA_PREFIX .. name)
 end
 
+function GetCharaPickFromID(player)
+    return POProfile.Get(player, "Character1")
+end
+
 function GetCharaAsset(player, asset)
     -- get player name from id (0 or 1)
     local playerName = PROFILEMAN:GetPlayerName(player)
 
+    -- only procs on end of layout ??
+    POProfile.Set(player, "debug", "can i set from here?")
+
     -- get character name from player's config file
+    -- local charaName = POProfile.Get(player, "Character1")
     local charaName = GetCharaPick(playerName)
+
+
+    -- WritePrefToFile("!DEBUG1", POProfile.Get(player, "Character1"))
+
 
     -- Singleplayer, couldn't get P1 or P2's name
     if playerName == "" then
         -- case to pick from existing player's "backup" dancer
         playerName = PROFILEMAN:GetPlayerName((player+1)%2)
+
+        charaName = POProfile.Get((player+1)%2, "Character1")
         charaName = GetUserPref(CHARA_PREFIX .. playerName .. "2")
         
         -- no backup dancer
@@ -2512,13 +2526,14 @@ function GetCharaAsset(player, asset)
         end
     end
     
+
+    
     -- directory to image
     local path = GetCharaAssetDir(charaName, asset)
     -- keep track of the image exists or not
     local existenceCheck = FILEMAN:DoesFileExist(path)
 
     -- debug slop
-    -- WritePrefToFile("!DEBUG1", "GOT THROUGH THIS PART 3")
     -- WritePrefToFile("!DEBUG1", path)
     -- WritePrefToFile("!DEBUG2", existenceCheck)
     

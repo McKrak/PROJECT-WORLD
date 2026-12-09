@@ -1,21 +1,31 @@
----FILTER (20 SONGS)
-MyStuff/Battle Jacinthe
-MyStuff/catus carnival ii
-MyStuff/Crystal Caves
-MyStuff/Declaration of Independence
-MyStuff/escapeboard
-MyStuff/Expurgation
-MyStuff/Feline Invader
-MyStuff/If I Were To Die
-MyStuff/Mr. Blue Sky
-MyStuff/Que Bello
-MyStuff/Wii Rainbow Road
-MyStuff/RUNNING HELL
-MyStuff/Sketchland
-MyStuff/Surfer's Paradise
-MyStuff/The Grand Finale
-MyStuff/TrashTalkin
-MyStuff/Tuff
-MyStuff/We're Dead
-MyStuff/Well We Can't Stop Now!!
-MyStuff/[work
+---FILTER (30 SONGS)
+DDR Mario Mix/Always Smiling
+DDR Mario Mix/Blooper Bop
+DDR Mario Mix/Boo Boogie
+DDR Mario Mix/Bowser's Castle
+DDR Mario Mix/Cabin Fever
+DDR Mario Mix/Choir on the Green
+DDR Mario Mix/Credits
+DDR Mario Mix/Deep Freeze
+DDR Mario Mix/Destruction Dance
+DDR Mario Mix/Fishing Frenzy
+DDR Mario Mix/Frozen Pipes
+DDR Mario Mix/Garden Boogie
+DDR Mario Mix/Hammer Dance
+DDR Mario Mix/Here We Go!
+DDR Mario Mix/Hop, Mario!
+DDR Mario Mix/In the Whirlpool
+DDR Mario Mix/Jump! Jump! Jump!
+DDR Mario Mix/Midnight Drive
+DDR Mario Mix/Moustache, Barrel, and Gorilla
+DDR Mario Mix/Ms. Mowz's Song
+DDR Mario Mix/Pipe Pop
+DDR Mario Mix/Pirate Dance
+DDR Mario Mix/Piroli
+DDR Mario Mix/Rendezvous on Ice
+DDR Mario Mix/Rollercoasting
+DDR Mario Mix/Starring Wario!
+DDR Mario Mix/Step by Step
+DDR Mario Mix/Underground Mozart
+DDR Mario Mix/Up, Down, Left, Right
+DDR Mario Mix/Where's The Exit

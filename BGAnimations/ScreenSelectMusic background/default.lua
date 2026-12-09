@@ -10,11 +10,6 @@ local rz = 0.8
 local PANEL_ALPHA = 0.8
 local PANEL_WIDTH = 0.325    -- fraction of the screen width (the three columns of cards are 0.311 wide)
 
--- SetUserPref("CharaP1", "Bee")
-
--- local p1char = GetUserPref("Chara_" .. PROFILEMAN:GetPlayerName(0))
--- local p2char = GetUserPref("CharaP1")
-
 return Def.ActorFrame{
 	LoadActor(THEME:GetPathB("ScreenWithMenuElements","background")); 
 
@@ -43,6 +38,7 @@ return Def.ActorFrame{
 			s:queuecommand("Anim")
 		end,
 	};
+    
 	-- (it goes away and comes back together with the wheel: see [ScreenSelectMusic] in metrics.ini)
 	Def.Quad{
 		InitCommand=function(s)
