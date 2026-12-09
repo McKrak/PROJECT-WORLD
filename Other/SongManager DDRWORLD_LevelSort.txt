@@ -1,16 +1,6 @@
----FILTER (15 SONGS)
-DDR WORLD/Blizzard of Arrows
-DDR WORLD/Eira
-DDR WORLD/Komainu Adventure!
-DDR WORLD/Lisa-RICCIA
-DDR WORLD/Meteor
-DDR WORLD/miserable life and worthless thoughts
-DDR WORLD/New Millennium Pt.2
-DDR WORLD/Proof of the existence
-DDR WORLD/Roll the Dice
-DDR WORLD/Saiph
-DDR WORLD/Thunderstorm
-DDR WORLD/UNKNOWNZ
-DDR WORLD/Haku
-DDR WORLD/Hou (Five Flares Mix)
-DDR WORLD/Meikyuu no rondo
+---FILTER (5 CHARTS)
+DDR WORLD/Autosummer
+DDR A3/Death by Glamour
+Ez2DDR Magna Extreme Megapack/Dirty POP - Ez2Dancer UK Move
+DDR X3 VS 2ndMIX/PARANOiA Revolution
+DDR WORLD/PARANOiA STOMP, STOMP, STOMP

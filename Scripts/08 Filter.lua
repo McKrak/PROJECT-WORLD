@@ -275,10 +275,11 @@ Filter.Categories = {
 	{ id = "VERSION", name = "VERSION", cols = 2, cellW = 107 },   -- (the second column is 107 px from the first)
 	{ id = "ITGVERSION", name = "ITG VERSION", cols = 1 },   -- the packs with an itg.ini file
 	{ id = "TITLE", name = "MUSIC TITLE", cols = 4, cellW = 52, values = TITLES },
+	{ id = "ARTIST", name = "MUSIC ARTIST", cols = 4, cellW = 52, values = TITLES }, -- works but doesn't sort the songs by artist, only groups
 	{ id = "RANK", name = "CLEAR RANK", cols = 3, cellW = 68, values = RANKS },
 	{ id = "CLEARTYPE", name = "CLEAR TYPE", cols = 2, cellW = 101, values = CLEAR_TYPES },
 	{ id = "FLARE", name = "FLARE RANK", cols = 5, cellW = 40, values = FLARES },
-	-- { id = "SKILL", name = "FLARE SKILL TARGET", cols = 1, values = SKILLS },
+	{ id = "SKILL", name = "FLARE SKILL TARGET", cols = 1, values = SKILLS },
 	{ id = "BPM", name = "BPM", cols = 1, values = BPM_RANGES },
 	{ id = "GENRE", name = "GENRE", cols = 1, values = GENRES },
 	{ id = "EVENT", name = "EVENT", cols = 1 },   -- values come from Other/FilterEvents.txt
@@ -491,6 +492,21 @@ local function TitleInitial(song)
 	return LATIN_GROUP_OF[c] or "OTHER"
 end
 
+
+local function ArtistInitial(song)
+	local cp = FirstCodepoint(song:GetDisplayArtist() or "")
+	if cp then
+		if cp >= 0x3041 and cp <= 0x3096 then cp = cp + 0x60 end   -- hiragana -> katakana
+		for _, r in ipairs(KANA_RANGES) do
+			if cp >= r[1] and cp <= r[2] then return r[3] end
+		end
+	end
+	local sortArtist = SongOrder and SongOrder.sortArtist and SongOrder.sortArtist(song) or song:GetTranslitArtist() or ""
+	local c = string.upper(string.sub(sortArtist, 1, 1))
+	return LATIN_GROUP_OF[c] or "OTHER"
+end
+
+
 local function ThemeFile(rel)
 	local dir = THEME:GetCurrentThemeDirectory()
 	if string.sub(dir, 1, 1) ~= "/" then dir = "/" .. dir end
@@ -687,6 +703,7 @@ local function AddSong(b, song)
 		group = song:GetGroupName(),   -- the pack (its folder name): what the VERSION / ITG VERSION categories choose
 		version = itg and "ITG" or VersionOf(song:GetGroupName()),
 		initial = TitleInitial(song),
+		artist = ArtistInitial(song),
 		genre = genre,
 		bpmMin = bpm[1] or 0, bpmMax = bpm[2] or bpm[1] or 0,
 		events = b.events[key],
@@ -957,6 +974,7 @@ local function SongMatches(info)
 	if sel.ITGVERSION and not (info.itg and sel.ITGVERSION[info.group]) then return false end
 	if sel.VERSION and not sel.VERSION[info.group] then return false end
 	if sel.TITLE and not sel.TITLE[info.initial] then return false end
+	if sel.ARTIST and not sel.ARTIST[info.artist] then return false end
 	if sel.GENRE then
 		local ok = false
 		if info.genreIds then
