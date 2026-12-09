@@ -527,36 +527,48 @@ end
 -- Other/favorites.txt:
 local function LoadFavorites()
 	local events, names = {}, {}
-	local file = RageFileUtil.CreateRageFile()
-	local text
 
 	local profile_slot = {
-		[0] = "ProfileSlot_Player1",
-		[1] = "ProfileSlot_Player2"
+		"ProfileSlot_Player1",
+		"ProfileSlot_Player2"
 	}
 
-    local path = PROFILEMAN:GetProfileDir(profile_slot[0]) .. "favorites.txt"
+    local player = {
+		"PlayerNumber_P1",
+		"PlayerNumber_P2"
+	}
 
-	if file:Open(path, 1) then text = file:Read() end
-	file:Close()
-	file:destroy()
-	if not text then return events, names end
+    local current
+    -- iterator loop, p becomes profile_slot[i]
+    for i, slot in ipairs(profile_slot) do
+        if GAMESTATE:IsSideJoined(player[i]) then
+            -- get profile dir leading to favorites.txt
+            local path = PROFILEMAN:GetProfileDir(slot) .. "favorites.txt"
+            local file = RageFileUtil.CreateRageFile()
+            local text
 
-	local current
-	for line in (text .. "\n"):gmatch("(.-)\r?\n") do
-		line = string.gsub(line, "^%s+", "")
-		line = string.gsub(line, "%s+$", "")
-        -- category
-		if string.sub(line, 1, 3) == "---" then
-			current = string.upper(string.sub(line, 4))
-			if current ~= "" then names[#names + 1] = current else current = nil end
-        -- songs
-		elseif line ~= "" and string.sub(line, 1, 2) ~= "//" and string.sub(line, 1, 1) ~= "#" and current then
-			local key = string.lower(string.gsub(line, "\\", "/"))
-			events[key] = events[key] or {}
-			table.insert(events[key], current)
-		end
-	end
+            if file:Open(path, 1) then text = file:Read() end
+            file:Close()
+            file:destroy()
+
+            if text then
+                for line in (text .. "\n"):gmatch("(.-)\r?\n") do
+                    line = string.gsub(line, "^%s+", "")
+                    line = string.gsub(line, "%s+$", "")
+                    -- category
+                    if string.sub(line, 1, 3) == "---" then
+                        current = string.upper(string.sub(line, 4))
+                        if current ~= "" then names[#names + 1] = current else current = nil end
+                        -- songs
+                    elseif line ~= "" and string.sub(line, 1, 2) ~= "//" and string.sub(line, 1, 1) ~= "#" and current then
+                        local key = string.lower(string.gsub(line, "\\", "/"))
+                        events[key] = events[key] or {}
+                        table.insert(events[key], current)
+                    end
+                end
+            end
+        end
+    end
 	return events, names
 end
 
