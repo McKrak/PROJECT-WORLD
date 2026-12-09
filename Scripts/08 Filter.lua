@@ -278,10 +278,11 @@ Filter.Categories = {
 	{ id = "RANK", name = "CLEAR RANK", cols = 3, cellW = 68, values = RANKS },
 	{ id = "CLEARTYPE", name = "CLEAR TYPE", cols = 2, cellW = 101, values = CLEAR_TYPES },
 	{ id = "FLARE", name = "FLARE RANK", cols = 5, cellW = 40, values = FLARES },
-	{ id = "SKILL", name = "FLARE SKILL TARGET", cols = 1, values = SKILLS },
+	-- { id = "SKILL", name = "FLARE SKILL TARGET", cols = 1, values = SKILLS },
 	{ id = "BPM", name = "BPM", cols = 1, values = BPM_RANGES },
 	{ id = "GENRE", name = "GENRE", cols = 1, values = GENRES },
 	{ id = "EVENT", name = "EVENT", cols = 1 },   -- values come from Other/FilterEvents.txt
+	{ id = "FAVORITES", name = "FAVORITES", cols = 1 },
 }
 
 local CATEGORY = {}
@@ -523,6 +524,43 @@ local function LoadEvents()
 	return events, names
 end
 
+-- Other/favorites.txt:
+local function LoadFavorites()
+	local events, names = {}, {}
+	local file = RageFileUtil.CreateRageFile()
+	local text
+
+	local profile_slot = {
+		[0] = "ProfileSlot_Player1",
+		[1] = "ProfileSlot_Player2"
+	}
+
+    local path = PROFILEMAN:GetProfileDir(profile_slot[0]) .. "favorites.txt"
+
+	if file:Open(path, 1) then text = file:Read() end
+	file:Close()
+	file:destroy()
+	if not text then return events, names end
+
+	local current
+	for line in (text .. "\n"):gmatch("(.-)\r?\n") do
+		line = string.gsub(line, "^%s+", "")
+		line = string.gsub(line, "%s+$", "")
+        -- category
+		if string.sub(line, 1, 3) == "---" then
+			current = string.upper(string.sub(line, 4))
+			if current ~= "" then names[#names + 1] = current else current = nil end
+        -- songs
+		elseif line ~= "" and string.sub(line, 1, 2) ~= "//" and string.sub(line, 1, 1) ~= "#" and current then
+			local key = string.lower(string.gsub(line, "\\", "/"))
+			events[key] = events[key] or {}
+			table.insert(events[key], current)
+		end
+	end
+	return events, names
+end
+
+
 -- Other/FolderCategories.txt: "---FOLDER NAME" (POP MUSIC, VIRTUAL POP, ANIME & GAME, TOUHOU, FOR MUSIC GAMERS) and then
 -- lines "@word" (a song belongs to the folder when its title, artist or genre has that WORD) and
 -- "Group/Folder" (one song). Returns { [folder id] = { words = {pattern...}, songs = { [song key] = true } } }.
@@ -573,9 +611,10 @@ local building   -- an index that is being built a few songs per frame (Filter.W
 
 local function StartBuild(stepsType, n)
 	local events, eventNames = LoadEvents()
+	local favs, favNames = LoadFavorites()
 	building = {
 		songs = SONGMAN:GetAllSongs(), i = 0, stepsType = stepsType, n = n,
-		events = events, eventNames = eventNames, list = {}, byDir = {}, genreSet = {}, itgPack = {}, itgLevels = {}, packs = {},
+		events = events, eventNames = eventNames, favs = favs, favNames = favNames, list = {}, byDir = {}, genreSet = {}, itgPack = {}, itgLevels = {}, packs = {},
 		folderData = LoadFolderData(),
 	}
 end
@@ -639,6 +678,7 @@ local function AddSong(b, song)
 		genre = genre,
 		bpmMin = bpm[1] or 0, bpmMax = bpm[2] or bpm[1] or 0,
 		events = b.events[key],
+		favs = b.favs[key],
 		charts = charts,
 		folders = FoldersOf(b, song, key, itg, charts),
 	}
@@ -669,9 +709,9 @@ local function AddSong(b, song)
 	if not b.packs[info.group] then b.packs[info.group] = { group = info.group, itg = itg, version = info.version } end
 end
 
--- ---------------------------------------------------------------------------
+ -- ---------------------------------------------------------------------------
 -- Group names to SHOW (the real folder name stays the id of the pack, for filtering).
---   Filter.GroupIniName(group)      the name written in the pack's group.ini, or nil when it has none
+--  Filter.GroupIniName(group)      the name written in the pack's group.ini, or nil when it has none
 --   Filter.GroupDisplayName(group)  group.ini; if none, SongAttributes.GetGroupName without the "NN - " prefix
 -- The results are kept in memory: after editing a group.ini or reloading the songs, restart the game.
 -- ---------------------------------------------------------------------------
@@ -793,8 +833,12 @@ local function Work(b, seconds)
 		genres[#genres + 1] = { id = genre, label = genre == "" and "NOT AVAILABLE" or string.upper(genre) }
 	end
 	table.sort(genres, function(a, c) return a.label < c.label end)
+
 	local eventValues = {}
 	for _, name in ipairs(b.eventNames) do eventValues[#eventValues + 1] = { id = name, label = name } end
+
+	local favValues = {}
+	for _, name in ipairs(b.favNames) do favValues[#favValues + 1] = { id = name, label = name } end
 
 	local itgValues = {}
 	for meter in pairs(b.itgLevels) do itgValues[#itgValues + 1] = meter end
@@ -805,7 +849,7 @@ local function Work(b, seconds)
 
 	index = {
 		list = b.list, byDir = b.byDir, stepsType = b.stepsType, count = b.n,
-		genres = genres, eventValues = eventValues, itgValues = itgValues, hasItg = next(b.itgLevels) ~= nil,
+		genres = genres, eventValues = eventValues, favValues = favValues, itgValues = itgValues, hasItg = next(b.itgLevels) ~= nil,
 		versionValues = versionValues, itgVersionValues = itgVersionValues,
 	}
 	building = nil
@@ -831,6 +875,7 @@ function Filter.Warm(seconds)
 	if not building or building.stepsType ~= stepsType or building.n ~= n then StartBuild(stepsType, n) end
 	return Work(building, seconds)
 end
+
 -- Values of a category (the fixed ones, or the ones taken from the songs / the events file).
 function Filter.Values(cat)
 	local c = CATEGORY[cat]
@@ -842,6 +887,7 @@ function Filter.Values(cat)
 	if cat == "GENRE" then return idx.genres end
 	if cat == "ITGLEVEL" then return idx.itgValues end
 	if cat == "EVENT" then return idx.eventValues end
+	if cat == "FAVORITES" then return idx.favValues end
 	return {}
 end
 
@@ -919,6 +965,13 @@ local function SongMatches(info)
 		local ok = false
 		for _, name in ipairs(info.events or {}) do
 			if sel.EVENT[name] then ok = true break end
+		end
+		if not ok then return false end
+	end
+	if sel.FAVORITES then
+		local ok = false
+		for _, name in ipairs(info.favs or {}) do
+			if sel.FAVORITES[name] then ok = true break end
 		end
 		if not ok then return false end
 	end
