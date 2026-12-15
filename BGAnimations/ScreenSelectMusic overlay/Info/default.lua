@@ -201,6 +201,43 @@ return Def.ActorFrame{
 				end
 			end,
 		},
+
+        -- CD TITLE DISPLAY
+        Def.Sprite {
+            OnCommand = function(self)
+                self:playcommand("SetCD")
+            end,
+
+            CurrentSongChangedMessageCommand = function(self) self:playcommand("SetCD") end,
+            SwitchFocusToGroupsMessageCommand = function(self) self:GetChild("CdTitle"):visible(false) end,
+
+            SetCDCommand = function(self)
+                Song = GAMESTATE:GetCurrentSong()
+                
+                local posx = 248
+                local posy = 35
+                local boundsx = 63
+                local boundsy = 25
+
+                if Song and Song:HasCDTitle() then
+                    self:visible(true)
+                    self:Load(Song:GetCDTitlePath())
+                    self:xy((posx), (posy))
+
+
+                    -- solo 2000
+                    if self:GetWidth() <= self:GetHeight() then
+                        boundsy = 42
+                    end
+                    self:scaletofit(posx-boundsx, posy-boundsy, posx+boundsx, posy+boundsy)
+                    
+
+                    self:finishtweening():addrotationy(0):sleep(SHOW_DELAY):linear(.5):addrotationy(360)
+                else
+                    self:visible(false)
+                end
+            end
+        }
 	},
 
 	Def.BitmapText{
