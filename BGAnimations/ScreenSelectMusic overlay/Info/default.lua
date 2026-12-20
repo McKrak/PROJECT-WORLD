@@ -209,7 +209,7 @@ return Def.ActorFrame{
             end,
 
             CurrentSongChangedMessageCommand = function(self) self:playcommand("SetCD") end,
-            SwitchFocusToGroupsMessageCommand = function(self) self:GetChild("CdTitle"):visible(false) end,
+            -- SwitchFocusToGroupsMessageCommand = function(self) self:GetChild("CdTitle"):visible(false) end,
 
             SetCDCommand = function(self)
                 Song = GAMESTATE:GetCurrentSong()
@@ -298,9 +298,14 @@ return Def.ActorFrame{
 
 		CurrentSongChangedMessageCommand = function(s)
 			QueueOnce(s, "UpdateBPM")
-		end,
-	},
+        end,
+    },
 
+
+    -- self:settext(SecondsToMSS(GAMESTATE:GetCurrentSong():MusicLengthSeconds()))
+
+
+    
 	TimingIcon("shock", HasShockArrows, -148),
 	TimingIcon("change", HasBPMChanges, -133),
 	TimingIcon("pause", HasStops, -118),

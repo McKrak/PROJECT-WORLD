@@ -2501,14 +2501,11 @@ function GetCharaAsset(player, asset)
     local playerName = PROFILEMAN:GetPlayerName(player)
 
     -- only procs on end of layout ??
-    POProfile.Set(player, "debug", "can i set from here?")
+    -- POProfile.Set(player, "debug", "can i set from here?")
 
     -- get character name from player's config file
     -- local charaName = POProfile.Get(player, "Character1")
     local charaName = GetCharaPick(playerName)
-
-
-    -- WritePrefToFile("!DEBUG1", POProfile.Get(player, "Character1"))
 
 
     -- Singleplayer, couldn't get P1 or P2's name
@@ -2533,9 +2530,6 @@ function GetCharaAsset(player, asset)
     -- keep track of the image exists or not
     local existenceCheck = FILEMAN:DoesFileExist(path)
 
-    -- debug slop
-    -- WritePrefToFile("!DEBUG1", path)
-    -- WritePrefToFile("!DEBUG2", existenceCheck)
     
     -- Send default asset if requested isn't found
     if existenceCheck == true then
