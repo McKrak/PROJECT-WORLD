@@ -30,19 +30,19 @@ local function InputHandler(event)
     local currentStyle = GAMESTATE:GetCurrentStyle():GetName()
     
     -- Bloquear Versus
-    if currentStyle ~= "versus" then
-        if downHeld and rightHeld and currentStyle ~= "double" then
-            setenv("ForceStyle", "double")
-            --SOUND:PlayOnce(THEME:GetPathS("", "change"))
-            SCREENMAN:SetNewScreen("ScreenSelectMusic")
-            return
-        elseif downHeld and leftHeld and currentStyle ~= "single" then
-            setenv("ForceStyle", "single")
-            --SOUND:PlayOnce(THEME:GetPathS("", "change"))
-            SCREENMAN:SetNewScreen("ScreenSelectMusic")
-            return
-        end
-    end
+    -- if currentStyle ~= "versus" then
+    --     if downHeld and rightHeld and currentStyle ~= "double" then
+    --         setenv("ForceStyle", "double")
+    --         --SOUND:PlayOnce(THEME:GetPathS("", "change"))
+    --         SCREENMAN:SetNewScreen("ScreenSelectMusic")
+    --         return
+    --     elseif downHeld and leftHeld and currentStyle ~= "single" then
+    --         setenv("ForceStyle", "single")
+    --         --SOUND:PlayOnce(THEME:GetPathS("", "change"))
+    --         SCREENMAN:SetNewScreen("ScreenSelectMusic")
+    --         return
+    --     end
+    -- end
 
     if WheelButtons and (event.GameButton == "MenuUp" or event.GameButton == "MenuDown") then WheelButtons.Hold = nil end
 
