@@ -180,7 +180,7 @@ for _,pn in pairs(GAMESTATE:GetEnabledPlayers()) do
 		POMenuClosingMessageCommand=function(s) s:visible(true); SlideUpIn(s,pn) end,
 		FilterOpenedMessageCommand=function(s) s:visible(false) end,
 		FilterClosedMessageCommand=function(s) s:visible(true) end,
-	};
+	};    
 end
 -- FOLDER screen (Scripts/08 Filter.lua, BGAnimations/ScreenSortList overlay/folder.lua). It opens
 --   * from the wheel: START on the header of the list (the "Change folder" card), and
@@ -303,3 +303,5 @@ return Def.ActorFrame{
 	TwoPart;
 	t;
 }
+
+

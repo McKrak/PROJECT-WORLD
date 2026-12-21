@@ -17,6 +17,7 @@ local defaultPrefs =
 	bias = false,
 	stars = 0
 }
+
 local gameSeed = nil
 local machinePrefs = DeepCopy(defaultPrefs)
 local ppSetting = create_setting('ProfilePrefs','ProfilePrefs.lua', 

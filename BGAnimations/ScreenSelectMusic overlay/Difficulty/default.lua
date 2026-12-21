@@ -212,7 +212,7 @@ local function DrawDiffListItem(diff)
 	return DifficultyListItem
 end
 
-local difficulties = {"Difficulty_Beginner", "Difficulty_Easy", "Difficulty_Medium", "Difficulty_Hard", "Difficulty_Challenge", "Difficulty_Edit"}
+local difficulties = {"Difficulty_Beginner", "Difficulty_Easy", "Difficulty_Medium", "Difficulty_Hard", "Difficulty_Challenge"}
 
 for diff in ivalues(difficulties) do
   DiffList[#DiffList+1] = DrawDiffListItem(diff)

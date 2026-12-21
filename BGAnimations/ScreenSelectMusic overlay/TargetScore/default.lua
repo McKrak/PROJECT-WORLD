@@ -133,7 +133,7 @@ local pn = ...
 			end
 		end,
 	};
-	GrooveRadar[#GrooveRadar+1] = loadfile(THEME:GetPathB("ScreenSelectMusic","overlay/TargetScore/GrooveRadar/default.lua"))(pn)..{
+	GrooveRadar[#GrooveRadar+1] = loadfile(THEME:GetPathB("ScreenSelectMusic","overlay/TargetScore/DensityGraph/default.lua"))(pn)..{
 		InitCommand=function(s)
 			s:xy(pn==PLAYER_1 and _screen.l+107 or _screen.r-107,_screen.b-93):diffusealpha(0)
 		end,
