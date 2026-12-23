@@ -1,4 +1,5 @@
 local videoChangeCount
+local lateStart = false
 
 function GetVideoChanges()
     local song = GAMESTATE:GetCurrentSong()
@@ -19,6 +20,13 @@ function GetVideoChanges()
 
     local bg = song:GetBGChanges()
     videoChangeCount = #bg
+
+
+    if #bg > 0 and bg[1].start_beat > 10 then
+        lateStart = true
+    end
+
+
     if bg and #bg > 0 then return true end
 
     return false
@@ -32,7 +40,7 @@ end
 local song = GAMESTATE:GetCurrentSong()
 
 -- load background image so it doesn't hang on black screen for MAX-EXTREME stuff
-if videoChangeCount > 3 then
+if lateStart == true then
     return Def.ActorFrame {
         Def.Sprite {
             Texture = GAMESTATE:GetCurrentSong():GetBackgroundPath(),
